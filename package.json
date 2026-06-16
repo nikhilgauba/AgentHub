@@ -1,0 +1,44 @@
+{
+  "name": "agent-hub",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "db:seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "^18",
+    "react-dom": "^18",
+    "@prisma/client": "^5.16.1",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "stripe": "^16.2.0",
+    "openai": "^4.52.7",
+    "@anthropic-ai/sdk": "^0.27.3",
+    "@google/generative-ai": "^0.17.1",
+    "@aws-sdk/signature-v4": "^3.471.0",
+    "@aws-sdk/credential-provider-node": "^3.471.0",
+    "@aws-sdk/protocol-http": "^3.471.0",
+    "@aws-crypto/sha256-js": "^2.0.0",
+    "lucide-react": "^0.414.0",
+    "clsx": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "autoprefixer": "^10.0.1",
+    "postcss": "^8",
+    "prisma": "^5.16.1",
+    "tailwindcss": "^3.4.1",
+    "tsx": "^4.16.2",
+    "typescript": "^5"
+  }
+}

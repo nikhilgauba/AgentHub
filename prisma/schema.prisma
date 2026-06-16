@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("CONSUMER") // PRODUCER | CONSUMER
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  agents        Agent[]
+  subscriptions Subscription[]
+}
+
+model Agent {
+  id          String @id @default(cuid())
+  producerId  String
+  producer    User   @relation(fields: [producerId], references: [id], onDelete: Cascade)
+
+  name          String
+  description   String
+  category      String  @default("General")
+  llmProvider   String  // openai | anthropic | gemini | custom
+  llmApiKey     String  // AES-encrypted
+  llmModel      String
+  systemPrompt  String
+  temperature   Float   @default(0.7)
+
+  priceMonthly  Float   @default(9.99)
+  status        String  @default("DRAFT") // DRAFT | PUBLISHED | ARCHIVED
+
+  // External agent integration (optional)
+  externalProvider String?
+  externalAgentId  String?
+  externalConfig   String? // AES-encrypted JSON with provider-specific config
+
+  totalSubscribers Int @default(0)
+
+  subscriptions Subscription[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Subscription {
+  id         String @id @default(cuid())
+  consumerId String
+  consumer   User   @relation(fields: [consumerId], references: [id], onDelete: Cascade)
+  agentId    String
+  agent      Agent  @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  stripeSessionId      String?
+  stripeSubscriptionId String?
+  stripeCustomerId     String?
+
+  status           String   @default("ACTIVE") // ACTIVE | CANCELLED | PAST_DUE | PENDING
+  currentPeriodEnd DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([consumerId, agentId])
+}
